@@ -1,0 +1,147 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Presentation Design System ───────────────────────────────────── */
+:root {
+  --bg:           #F8FAFC;
+  --surface:      #FFFFFF;
+  --teal:         #00B8B3;
+  --teal-lt:      #E6FAF9;
+  --teal-dk:      #009E9A;
+  --coral:        #FE595A;
+  --coral-lt:     #FFF0F0;
+  --yellow:       #FEC849;
+  --yellow-lt:    #FFFBEB;
+  --navy:         #001027;
+  --navy-lt:      #0E2A47;
+  --muted:        #6B7280;
+  --border:       rgba(0,0,0,0.08);
+  --border-med:   rgba(0,0,0,0.12);
+  --radius:       0.75rem;
+  --ease-out:     cubic-bezier(0.22, 1, 0.36, 1);
+
+  --gradient-teal:  linear-gradient(135deg, #00B8B3, #44C4F6);
+  --gradient-coral: linear-gradient(135deg, #FE595A, #FEC849);
+  --gradient-navy:  linear-gradient(135deg, #001027, #0E2A47);
+}
+
+/* ─── Base ──────────────────────────────────────────────────────────────── */
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--navy);
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── Slide root ────────────────────────────────────────────────────────── */
+.slide-root {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  background: var(--bg);
+  /* Account for fixed top bar (~64px) and bottom nav (~32px) */
+  padding-top: 68px;
+  padding-bottom: 28px;
+  box-sizing: border-box;
+}
+
+/* ─── Dark slide variant ────────────────────────────────────────────────── */
+.slide-dark {
+  background: var(--navy);
+  color: #F8FAFC;
+}
+.slide-dark .text-px-muted { color: rgba(248,250,252,0.55) !important; }
+.slide-dark .text-px-navy  { color: #F8FAFC !important; }
+
+/* ─── Card styles ───────────────────────────────────────────────────────── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.card-teal {
+  background: var(--teal-lt);
+  border: 1px solid rgba(0,184,179,0.2);
+  border-radius: var(--radius);
+}
+.card-elevated {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 4px 24px rgba(0,0,0,0.06), 0 1px 4px rgba(0,0,0,0.04);
+}
+/* Dark card variant */
+.card-dark {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: var(--radius);
+}
+
+/* ─── Gradient text ─────────────────────────────────────────────────────── */
+.gradient-text-teal {
+  background: var(--gradient-teal);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.gradient-text-coral {
+  background: var(--gradient-coral);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.gradient-text-navy {
+  background: var(--gradient-navy);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.gradient-text-white {
+  background: linear-gradient(135deg, #ffffff, rgba(255,255,255,0.7));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Export mode ───────────────────────────────────────────────────────── */
+body.export-mode,
+html.export-mode {
+  overflow: visible !important;
+  background: transparent !important;
+}
+
+.export-page {
+  width: 1280px;
+  height: 720px;
+  position: relative;
+  overflow: hidden;
+  page-break-after: always;
+  break-after: page;
+}
+
+.export-bg {
+  position: absolute;
+  inset: 0;
+  background: var(--bg);
+  z-index: 0;
+}
+
+.export-bg-dark {
+  position: absolute;
+  inset: 0;
+  background: var(--navy);
+  z-index: 0;
+}
+
+@page {
+  size: 1280px 720px;
+  margin: 0;
+}
